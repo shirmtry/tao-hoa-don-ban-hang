@@ -60,3 +60,12 @@ footer a{color:var(--accent)}
 .inv h2{margin:0 0 12px;text-align:center;letter-spacing:.06em}
 .inv table{margin-top:10px}
 .inv td:last-child,.inv th:last-child{text-align:right}
+
+.card, .field, .list-item > *{min-width:0}
+.card{overflow-wrap:anywhere}
+#rows input{min-width:0}
+@media(max-width:470px){#rows .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto}#rows [data-k=name]{grid-column:1/-1}.inv td,.inv th{padding:6px 3px}}
+
+.toast.show{animation:toast-hide .25s 2.2s forwards}
+@keyframes toast-hide{to{opacity:0;transform:translate(-50%,20px)}}
+@media print{.toast{display:none}}

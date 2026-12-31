@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Tao hoa don ban hang don gian: them mat hang, tu tinh tong tien, in hoac luu CSV" />
     <title>Tao Hoa Don Ban Hang — Công cụ online miễn phí, riêng tư</title>
+    <link data-trunk rel="css" href="src/style.css" />
+    <link data-trunk rel="rust" data-wasm-opt="0" />
   </head>
   <body>
+    <noscript>Hãy bật JavaScript để trình duyệt nạp WebAssembly.</noscript>
     <div class="app">
       <header class="hero">
         <div class="hero-badge">🧾</div>
@@ -14,16 +17,17 @@
         <p class="hero-sub">Hóa đơn nhìn gọn gàng, chuyên nghiệp — thêm món, tính tổng tự động, bấm in là xong.</p>
         <span class="privacy">🔒 Chạy 100% trên trình duyệt — dữ liệu không rời máy bạn</span>
       </header>
-      <main>
+      <main id="app">
+      <p class="card no-print" id="storage-warning" role="alert" hidden></p>
       <section class="card no-print">
         <h2>Thông tin cửa hàng &amp; khách</h2>
         <div class="grid grid-2">
-          <div class="field"><label>Tên cửa hàng / người bán</label><input id="shop" value="Shop Nhà Làm"></div>
-          <div class="field"><label>SĐT / địa chỉ</label><input id="shopinfo" placeholder="09xx xxx xxx · Đà Nẵng"></div>
-          <div class="field"><label>Khách hàng</label><input id="customer" placeholder="Tên khách"></div>
-          <div class="field"><label>Ngày lập</label><input type="date" id="date"></div>
+          <div class="field"><label for="shop">Tên cửa hàng / người bán</label><input id="shop" value="Shop Nhà Làm"></div>
+          <div class="field"><label for="shopinfo">SĐT / địa chỉ</label><input id="shopinfo" placeholder="09xx xxx xxx · Đà Nẵng"></div>
+          <div class="field"><label for="customer">Khách hàng</label><input id="customer" placeholder="Tên khách"></div>
+          <div class="field"><label for="date">Ngày lập</label><input type="date" id="date"></div>
         </div>
-        <div class="field"><label>Lời cảm ơn / ghi chú</label><input id="note" placeholder="VD: Cảm ơn quý khách, hẹn gặp lại!"></div>
+        <div class="field"><label for="note">Lời cảm ơn / ghi chú</label><input id="note" placeholder="VD: Cảm ơn quý khách, hẹn gặp lại!"></div>
       </section>
       <section class="card no-print">
         <h2>Hàng hóa</h2>
@@ -45,6 +49,5 @@
       </footer>
     </div>
     <div id="toast" class="toast" role="status"></div>
-    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
